@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Secrets and local settings. Only .env.example files are tracked.
+.env
+.env.*
+!.env.example
+.env.local
+*.pem
+*.key
+secrets.env
+send/config.json
+
+# Platform state
+.vercel/
+
+# Output and logs
+out/
+*.log
+logs/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

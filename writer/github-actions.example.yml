@@ -1,0 +1,38 @@
+# EXAMPLE. Not active. One way to run the writer off the Mac, in a clean place that holds nothing
+# of the owner's. It becomes real only when the owner approves the writer gate and copies this
+# to .github/workflows/ in a PRIVATE repository with the four values below set as repository secrets.
+#
+# GitHub schedules run on UTC and can start late, so both possible hours are listed and the job
+# checks New York time itself. 3:00 and 3:45 New York are 7:00 and 7:45 UTC in summer, 8:00 and 8:45 in winter.
+name: writer
+on:
+  schedule:
+    - cron: '0 7,8 * * *'
+    - cron: '45 7,8 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: writer
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Only between 3:00 and 4:30 AM New York
+        id: clock
+        run: |
+          now=$(TZ=America/New_York date +%H%M)
+          if [ "$now" -ge 0300 ] && [ "$now" -le 0430 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.clock.outputs.go == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.clock.outputs.go == 'yes'
+        with: { node-version: 22 }
+      - name: Write and post the edition
+        if: steps.clock.outputs.go == 'yes'
+        run: node writer/bin/write.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CHECKPOINT_URL: ${{ secrets.CHECKPOINT_URL }}
+          CHECKPOINT_SECRET: ${{ secrets.CHECKPOINT_SECRET }}
+          WRITER_MODEL: ${{ vars.WRITER_MODEL }}
