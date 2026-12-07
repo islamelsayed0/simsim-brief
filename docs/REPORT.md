@@ -6,7 +6,7 @@ Live waitlist: https://simsimbrief.vercel.app
 
 ## The problem
 
-I already get a personal morning briefing from my own AI agent. Coworkers saw it and kept asking for a copy. The personal one carries private information, so it cannot be forwarded. The ask was simple: a separate edition, with none of my data in it, that a few New York coworkers could read over coffee.
+I already get a personal morning briefing from my own AI agent. I wanted my New York coworkers to have an easy way into the news too. The personal one carries private information, so it cannot be shared. The plan was simple: a separate edition, with none of my data in it, that a few coworkers could read over coffee.
 
 The goal is a daily reading habit inside a small group. Growth, revenue, and search ranking are explicit non goals. If readers stop opening it after a week, the test has answered the question and the brief stays personal.
 
